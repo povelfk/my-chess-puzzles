@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:
+    inputs:
+      minutes:
+        description: Longest time to spend analysing
+        default: '300'
 
 permissions:
   contents: write
@@ -19,11 +23,13 @@ jobs:
     timeout-minutes: 350
     concurrency: update-puzzles
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: main # a queued run must start from the newest puzzles
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node scripts/build-puzzles.mjs --minutes 300
+      - run: node scripts/build-puzzles.mjs --minutes ${{ inputs.minutes || 300 }}
       - name: Commit new puzzles
         run: |
           git config user.name 'github-actions[bot]'
@@ -42,7 +48,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - name: Assemble the site
@@ -51,9 +57,9 @@ jobs:
           cp -r index.html manifest.webmanifest sw.js css js vendor icons data LICENSE _site/
           rm _site/data/analysed.json
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,6 +1,6 @@
 // Everything the app needs is stored on install, so it runs with no connection.
 // scripts/stamp.mjs sets the version. Run it after any change, so browsers fetch a new copy.
-const VERSION = '3cae900b0956';
+const VERSION = '0f615f9f7c1a';
 const CACHE = `puzzles-${VERSION}`;
 const FILES = [
   './',
