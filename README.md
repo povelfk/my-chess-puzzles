@@ -24,10 +24,11 @@ Each puzzle remembers whether I found the move in the game. Difficulty is estima
 
     npm run build                         # fetch new games and add puzzles
     npm run build -- --max-games 50       # only the newest 50 not analysed yet
+    node scripts/stamp.mjs                # run after any change, before pushing
     npm test
     npm run serve                         # http://localhost:8080
 
-The username is in `config.json`. The workflow in `.github/workflows` adds puzzles from new games every night and publishes the site. Set **Settings → Pages → Source** to **GitHub Actions**.
+The username is in `config.json`. The workflow in `.github/workflows` adds puzzles from new games every night and publishes the site. GitHub Pages must be switched on under **Settings → Pages**.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 // Everything the app needs is stored on install, so it runs with no connection.
-// The deploy workflow replaces the version, which makes browsers fetch a new copy.
-const VERSION = 'dev';
+// scripts/stamp.mjs sets the version. Run it after any change, so browsers fetch a new copy.
+const VERSION = '3cae900b0956';
 const CACHE = `puzzles-${VERSION}`;
 const FILES = [
   './',

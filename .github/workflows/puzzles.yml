@@ -28,8 +28,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
-          git diff --cached --quiet || (git commit -m 'Add puzzles from new games' && git pull --rebase && git push)
+          node scripts/stamp.mjs
+          git add data sw.js
+          git diff --cached --quiet || (git commit -m 'Add puzzles from new games' && git pull --rebase -X theirs && git push)
 
   deploy:
     needs: update
@@ -49,8 +50,6 @@ jobs:
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js css js vendor icons data LICENSE _site/
           rm _site/data/analysed.json
-          version=$(cd _site && find . -type f | sort | xargs sha256sum | sha256sum | cut -c1-12)
-          sed -i "s/const VERSION = 'dev'/const VERSION = '$version'/" _site/sw.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
